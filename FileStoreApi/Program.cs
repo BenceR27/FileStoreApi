@@ -1,5 +1,7 @@
 
 using FileStoreApi.Models;
+using FileStoreApi.Services;
+using FileStoreApi.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -19,6 +21,7 @@ namespace FileStoreApi
                     options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!);
                 });
                 builder.Services.AddScoped<MemoryStream>();
+                builder.Services.AddScoped<IFileStore, FileStore>();
                 builder.Services.AddControllers();
                 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
                 builder.Services.AddOpenApi();

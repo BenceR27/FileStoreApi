@@ -14,9 +14,22 @@ namespace FileStoreApi.Services
             _memoryStream = memoryStream;
         }
 
-        public Task<object> DownloadAsync(Guid id)
+        public async Task<object> DownloadAsync(Guid id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var file = await _context.Files.FindAsync(id);
+
+                if(file is null)
+                {
+                    return new { message = "Nincs ilyen fajl" };
+                }
+                return file;
+            }
+            catch (Exception ex)
+            {
+                return new { message = ex.Message };
+            }
         }
 
         public async Task<object> UploadAsync(IFormFile formFile)
@@ -41,6 +54,28 @@ namespace FileStoreApi.Services
                 }
                 return new { message = "Üres fajl" };
 
+            }
+            catch (Exception ex)
+            {
+
+                return new { message = ex.Message };
+            }
+        }
+
+        public async Task<object>RemoveAsync(Guid id)
+        {
+            try
+            {
+                var torol = await _context.Files.FindAsync(id);
+
+                if(torol is not null)
+                {
+                    _context.Files.Remove(torol);
+                    await _context.SaveChangesAsync();
+
+                    return new { message = "sikeres torles" };
+                }
+                return new { message = "nem talalhato ilyen fajl" };
             }
             catch (Exception ex)
             {
